@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://cmla8lxb7mnfb"]
+
+[ext_resource type="Texture2D" uid="uid://cgcb1rum25xqb" path="res://PackShop.png" id="1_3us1y"]
+[ext_resource type="FontFile" uid="uid://dhkc5x1goxmo6" path="res://fonts/DuruSans-Regular.ttf" id="1_mqh4v"]
+[ext_resource type="FontFile" uid="uid://cfvgttctko3om" path="res://fonts/Rounded Elegance.ttf" id="3_an3t4"]
+[ext_resource type="Texture2D" uid="uid://cxd4shsprdytk" path="res://twitter-svgrepo-com(1).svg" id="4_4tnbt"]
+[ext_resource type="Script" uid="uid://pyc0dpb5xeiy" path="res://install.gd" id="4_depf5"]
+[ext_resource type="Texture2D" uid="uid://hvcsqrmr6fyt" path="res://github-svgrepo-com.svg" id="5_cfjxv"]
+[ext_resource type="Script" uid="uid://pyeih0d7gx2x" path="res://open_link.gd" id="5_depf5"]
+[ext_resource type="Script" uid="uid://7b68pykyourt" path="res://uninstall.gd" id="5_htpb1"]
+[ext_resource type="Texture2D" uid="uid://bl1d0c24qdx76" path="res://youtube-svgrepo-com.svg" id="6_depf5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_51m4h"]
+bg_color = Color(0.08627451, 0.08627451, 0.08627451, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_mqh4v"]
+font = ExtResource("1_mqh4v")
+font_size = 11
+font_color = Color(0.47788018, 0.47788012, 0.47788012, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_htpb1"]
+font = ExtResource("1_mqh4v")
+font_size = 14
+font_color = Color(1, 1, 1, 0.7372549)
+
+[sub_resource type="LabelSettings" id="LabelSettings_i3gta"]
+font = ExtResource("3_an3t4")
+font_size = 29
+font_color = Color(0.047058824, 0.7019608, 0.9098039, 1)
+outline_size = 6
+outline_color = Color(0.047058824, 0.7019608, 0.9098039, 1)
+stacked_outline_count = 1
+stacked_outline_0/size = 7
+stacked_outline_0/color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ndcs"]
+bg_color = Color(0.12225222, 0.12225225, 0.12225217, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Node2D" type="Node2D" unique_id=1465366160]
+
+[node name="Panel" type="Panel" parent="." unique_id=527725916]
+offset_right = 649.0
+offset_bottom = 650.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_51m4h")
+
+[node name="PackShop" type="Sprite2D" parent="." unique_id=2082316581]
+position = Vector2(320.00003, 184)
+scale = Vector2(0.18411443, 0.18411443)
+texture = ExtResource("1_3us1y")
+
+[node name="Label" type="Label" parent="." unique_id=1691789204]
+offset_left = 9.0
+offset_top = 616.0
+offset_right = 245.0
+offset_bottom = 639.0
+text = "Made with ♥️ by Zen (No AI)"
+label_settings = SubResource("LabelSettings_mqh4v")
+vertical_alignment = 2
+
+[node name="Label3" type="Label" parent="." unique_id=842770433]
+offset_left = 188.0
+offset_top = 522.0
+offset_right = 457.0
+offset_bottom = 561.0
+text = "Will prompt you to locate your
+Choicer Voicer game file!"
+label_settings = SubResource("LabelSettings_htpb1")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1110464757]
+offset_left = 120.0
+offset_top = 336.0
+offset_right = 523.0
+offset_bottom = 369.0
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+text = "Pack Shop Channel"
+label_settings = SubResource("LabelSettings_i3gta")
+horizontal_alignment = 1
+
+[node name="Install" type="Button" parent="." unique_id=239126390]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 226.0
+offset_top = 393.0
+offset_right = 412.91895
+offset_bottom = 445.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_mqh4v")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_4ndcs")
+text = "Install"
+script = ExtResource("4_depf5")
+
+[node name="Uninstall" type="Button" parent="." unique_id=925794254]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 226.0
+offset_top = 457.0
+offset_right = 412.91895
+offset_bottom = 509.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_mqh4v")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_4ndcs")
+disabled = true
+text = "Uninstall"
+script = ExtResource("5_htpb1")
+
+[node name="Twitter" type="TextureButton" parent="." unique_id=1039714323]
+modulate = Color(1, 1, 1, 0.3372549)
+offset_left = 615.95
+offset_top = 617.99994
+offset_right = 815.95
+offset_bottom = 817.99994
+scale = Vector2(0.11, 0.11)
+texture_normal = ExtResource("4_4tnbt")
+script = ExtResource("5_depf5")
+open_link = "https://x.com/zenfakee"
+
+[node name="Github" type="TextureButton" parent="." unique_id=1199206790]
+modulate = Color(1, 1, 1, 0.3372549)
+offset_left = 586.9501
+offset_top = 618.99994
+offset_right = 786.9501
+offset_bottom = 818.99994
+scale = Vector2(0.105, 0.105)
+texture_normal = ExtResource("5_cfjxv")
+script = ExtResource("5_depf5")
+open_link = "https://github.com/ZennFake"
+
+[node name="Youtube" type="TextureButton" parent="." unique_id=312814214]
+modulate = Color(1, 1, 1, 0.3372549)
+offset_left = 559.9501
+offset_top = 618.99994
+offset_right = 759.9501
+offset_bottom = 818.99994
+scale = Vector2(0.105, 0.105)
+texture_normal = ExtResource("6_depf5")
+script = ExtResource("5_depf5")
+open_link = "https://www.youtube.com/@ZenReal"
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=829516301]
+ok_button_text = "Patch"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.exe")
+use_native_dialog = true
+
+[node name="FileDialogUninstall" type="FileDialog" parent="." unique_id=65657532]
+ok_button_text = "Patch"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.exe")
+use_native_dialog = true
+
+[connection signal="file_selected" from="FileDialog" to="Install" method="file_picked"]
+[connection signal="file_selected" from="FileDialogUninstall" to="Uninstall" method="file_picked"]

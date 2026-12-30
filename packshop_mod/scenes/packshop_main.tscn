@@ -1,0 +1,699 @@
+[gd_scene format=3 uid="uid://coqm73375xemm"]
+
+[ext_resource type="FontFile" uid="uid://dhl33r7hfv4bn" path="res://graphic/font/Rounded Elegance.ttf" id="1_2mobo"]
+[ext_resource type="Script" uid="uid://bkpuc4q8m4tne" path="res://packshop_mod/scene_scripts/packshop_scene.gd" id="1_521rp"]
+[ext_resource type="PackedScene" uid="uid://duytfakxgl2hx" path="res://scene/module/button/button_cv.tscn" id="2_jfr24"]
+[ext_resource type="Shader" uid="uid://djd3lf6pxe0yy" path="res://graphic/shader/glossy_solid.gdshader" id="3_521rp"]
+[ext_resource type="FontFile" uid="uid://bbvh18cor442j" path="res://graphic/font/Waukegan LDO.ttf" id="4_hw0qs"]
+[ext_resource type="FontFile" uid="uid://cntue2fs2dixc" path="res://graphic/font/DuruSans-Regular.ttf" id="6_1r2v5"]
+[ext_resource type="FontFile" uid="uid://bgw5kt6fus4gs" path="res://graphic/font/Waukegan LDO Bold.ttf" id="7_hou78"]
+[ext_resource type="Texture2D" uid="uid://bw384nnggix6o" path="res://packshop_mod/assets/arrow.png" id="8_8k8tp"]
+[ext_resource type="Texture2D" uid="uid://cic6ed8iqrocv" path="res://packshop_mod/assets/download.png" id="8_47gww"]
+[ext_resource type="PackedScene" uid="uid://cwqewoy3nka8a" path="res://scene/background/modular_background.tscn" id="8_hou78"]
+[ext_resource type="Texture2D" uid="uid://bb5j2gc2j6o4w" path="res://packshop_mod/assets/ball.png" id="9_47gww"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1r2v5"]
+font = ExtResource("1_2mobo")
+font_size = 28
+font_color = Color(0, 0.6745098, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_1r2v5"]
+offsets = PackedFloat32Array(0.06, 0.075, 0.129, 0.15, 0.222, 0.236, 0.266, 0.281, 0.392, 0.557)
+colors = PackedColorArray(0, 0, 0, 0, 0.00392157, 0.00392157, 0.00392157, 1, 0, 0, 0, 1, 0.780392, 0.780392, 0.780392, 1, 0.780392, 0.780392, 0.780392, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.780392, 0.780392, 0.780392, 1, 0.529412, 0.529412, 0.529412, 1, 0.564706, 0.564706, 0.564706, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2syfd"]
+gradient = SubResource("Gradient_1r2v5")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hou78"]
+shader = ExtResource("3_521rp")
+shader_parameter/palette = SubResource("GradientTexture1D_2syfd")
+shader_parameter/node_size = Vector2(128, 44)
+shader_parameter/x_corner_margin = 0.5
+shader_parameter/x_shift = 0.0
+shader_parameter/x_scale = 1.0
+shader_parameter/y_corner_margin = 0.5
+shader_parameter/y_shift = 0.0
+shader_parameter/y_scale = 1.0
+shader_parameter/dont_merge_black = true
+shader_parameter/alpha_value = 1.0
+shader_parameter/use_center_detail = true
+shader_parameter/center_color = Color(1, 1, 1, 0.454902)
+shader_parameter/center_falloff = 0.4
+shader_parameter/center_x_corner_margin = 0.5
+shader_parameter/center_x_shift = 0.0
+shader_parameter/center_x_scale = 1.11
+shader_parameter/center_y_corner_margin = 0.5
+shader_parameter/center_y_shift = 0.52
+shader_parameter/center_y_scale = 0.705
+shader_parameter/use_reflection = true
+shader_parameter/reflection_color = Color(1, 1, 1, 0.568627)
+shader_parameter/reflection_falloff = 0.506
+shader_parameter/reflection_x_corner_margin = 0.5
+shader_parameter/reflection_x_shift = 0.19
+shader_parameter/reflection_x_scale = 1.211
+shader_parameter/reflection_y_corner_margin = 0.5
+shader_parameter/reflection_y_shift = -0.295
+shader_parameter/reflection_y_scale = 0.281
+
+[sub_resource type="Gradient" id="Gradient_oongq"]
+offsets = PackedFloat32Array(0, 0.0747423, 0.128866, 0.155298, 0.238026, 0.355588)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1, 0.0283505, 0.0283505, 0.0283505, 1, 0.6636, 0.8106, 0.84, 1, 0.662745, 0.8, 0.839216, 1, 0.690196, 0.815686, 0.839216, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_l1xat"]
+gradient = SubResource("Gradient_oongq")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1ande"]
+resource_local_to_scene = true
+shader = ExtResource("3_521rp")
+shader_parameter/palette = SubResource("GradientTexture1D_l1xat")
+shader_parameter/node_size = Vector2(400, 200)
+shader_parameter/x_corner_margin = 0.15
+shader_parameter/x_shift = 0.0
+shader_parameter/x_scale = 1.0
+shader_parameter/y_corner_margin = 0.15
+shader_parameter/y_shift = 0.0
+shader_parameter/y_scale = 1.0
+shader_parameter/dont_merge_black = true
+shader_parameter/alpha_value = 1.0
+shader_parameter/use_center_detail = true
+shader_parameter/center_color = Color(0.843137, 0.968627, 0.968627, 0.580392)
+shader_parameter/center_falloff = 0.415
+shader_parameter/center_x_corner_margin = 0.5
+shader_parameter/center_x_shift = 0.0
+shader_parameter/center_x_scale = 0.97
+shader_parameter/center_y_corner_margin = 0.224
+shader_parameter/center_y_shift = -0.01
+shader_parameter/center_y_scale = 0.86
+shader_parameter/use_reflection = true
+shader_parameter/reflection_color = Color(0.909804, 0.992157, 1, 0.839216)
+shader_parameter/reflection_falloff = 0.506
+shader_parameter/reflection_x_corner_margin = 0.055
+shader_parameter/reflection_x_shift = 0.0
+shader_parameter/reflection_x_scale = 0.926
+shader_parameter/reflection_y_corner_margin = 0.5
+shader_parameter/reflection_y_shift = -0.425
+shader_parameter/reflection_y_scale = 0.076
+
+[sub_resource type="Gradient" id="Gradient_8k8tp"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hm7y2"]
+gradient = SubResource("Gradient_8k8tp")
+
+[sub_resource type="LabelSettings" id="LabelSettings_aamej"]
+font = ExtResource("6_1r2v5")
+font_size = 19
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_47gww"]
+font = ExtResource("6_1r2v5")
+font_size = 10
+font_color = Color(0, 0, 0, 0.39607844)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yh4f8"]
+font = ExtResource("7_hou78")
+font_color = Color(0, 0, 0, 0.6392157)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_23aoy"]
+bg_color = Color(0, 0, 0, 0.3372549)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_47gww"]
+bg_color = Color(0.67058825, 0.67058825, 0.67058825, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8k8tp"]
+bg_color = Color(0.28627452, 0.7411765, 0.8392157, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_hw0qs"]
+font = ExtResource("1_2mobo")
+font_size = 21
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8k8tp"]
+font = ExtResource("1_2mobo")
+font_size = 17
+font_color = Color(0, 0, 0, 0.36078432)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kaxo3"]
+font = ExtResource("1_2mobo")
+font_size = 9
+font_color = Color(0, 0, 0, 0.36078432)
+
+[sub_resource type="LabelSettings" id="LabelSettings_521rp"]
+font = ExtResource("1_2mobo")
+font_size = 21
+font_color = Color(0, 0, 0, 0.34117648)
+
+[sub_resource type="Gradient" id="Gradient_1ande"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_n6x3s"]
+gradient = SubResource("Gradient_1ande")
+
+[sub_resource type="Gradient" id="Gradient_47gww"]
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_47gww"]
+gradient = SubResource("Gradient_47gww")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hou78"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1ande"]
+font = ExtResource("1_2mobo")
+font_size = 48
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_j6nqk"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.399225, 0.806524, 0.827897, 0.866142, 0.885264, 0.913761, 0.976378)
+colors = PackedColorArray(1, 1, 1, 1, 0.819608, 0.819608, 0.819608, 1, 0.415686, 0.737255, 0.831373, 1, 0.431373, 0.752941, 0.843137, 1, 0.819608, 0.819608, 0.819608, 1, 1, 1, 1, 1, 0.160784, 0.160784, 0.160784, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_n6x3s"]
+gradient = SubResource("Gradient_j6nqk")
+width = 2
+height = 48
+fill_to = Vector2(0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bbuhu"]
+gradient = SubResource("Gradient_j6nqk")
+width = 2
+height = 48
+fill_to = Vector2(0, 1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_hou78"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_47gww"]
+shader = ExtResource("3_521rp")
+shader_parameter/palette = SubResource("GradientTexture1D_2syfd")
+shader_parameter/node_size = Vector2(128, 44)
+shader_parameter/x_corner_margin = 0.5
+shader_parameter/x_shift = 0.0
+shader_parameter/x_scale = 1.0
+shader_parameter/y_corner_margin = 0.5
+shader_parameter/y_shift = 0.0
+shader_parameter/y_scale = 1.0
+shader_parameter/dont_merge_black = true
+shader_parameter/alpha_value = 1.0
+shader_parameter/use_center_detail = true
+shader_parameter/center_color = Color(1, 1, 1, 0.454902)
+shader_parameter/center_falloff = 0.4
+shader_parameter/center_x_corner_margin = 0.5
+shader_parameter/center_x_shift = 0.0
+shader_parameter/center_x_scale = 1.11
+shader_parameter/center_y_corner_margin = 0.5
+shader_parameter/center_y_shift = 0.52
+shader_parameter/center_y_scale = 0.705
+shader_parameter/use_reflection = true
+shader_parameter/reflection_color = Color(1, 1, 1, 0.568627)
+shader_parameter/reflection_falloff = 0.506
+shader_parameter/reflection_x_corner_margin = 0.5
+shader_parameter/reflection_x_shift = 0.19
+shader_parameter/reflection_x_scale = 1.211
+shader_parameter/reflection_y_corner_margin = 0.5
+shader_parameter/reflection_y_shift = -0.295
+shader_parameter/reflection_y_scale = 0.281
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kaxo3"]
+shader = ExtResource("3_521rp")
+shader_parameter/palette = SubResource("GradientTexture1D_2syfd")
+shader_parameter/node_size = Vector2(128, 44)
+shader_parameter/x_corner_margin = 0.5
+shader_parameter/x_shift = 0.0
+shader_parameter/x_scale = 1.0
+shader_parameter/y_corner_margin = 0.5
+shader_parameter/y_shift = 0.0
+shader_parameter/y_scale = 1.0
+shader_parameter/dont_merge_black = true
+shader_parameter/alpha_value = 1.0
+shader_parameter/use_center_detail = true
+shader_parameter/center_color = Color(1, 1, 1, 0.454902)
+shader_parameter/center_falloff = 0.4
+shader_parameter/center_x_corner_margin = 0.5
+shader_parameter/center_x_shift = 0.0
+shader_parameter/center_x_scale = 1.11
+shader_parameter/center_y_corner_margin = 0.5
+shader_parameter/center_y_shift = 0.52
+shader_parameter/center_y_scale = 0.705
+shader_parameter/use_reflection = true
+shader_parameter/reflection_color = Color(1, 1, 1, 0.568627)
+shader_parameter/reflection_falloff = 0.506
+shader_parameter/reflection_x_corner_margin = 0.5
+shader_parameter/reflection_x_shift = 0.19
+shader_parameter/reflection_x_scale = 1.211
+shader_parameter/reflection_y_corner_margin = 0.5
+shader_parameter/reflection_y_shift = -0.295
+shader_parameter/reflection_y_scale = 0.281
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kaxo3"]
+bg_color = Color(0.6784314, 0.9490196, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uodie"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dv5m5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cpwhc"]
+
+[node name="PackshopMain" type="Node2D" unique_id=1476889341]
+script = ExtResource("1_521rp")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1154106878]
+self_modulate = Color(1, 1, 1, 0)
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="Title" type="Label" parent="ColorRect" unique_id=816092844]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 10.0
+offset_right = 286.0
+offset_bottom = 42.0
+text = "Pack Shop Channel"
+label_settings = SubResource("LabelSettings_1r2v5")
+
+[node name="BtnBack" parent="." unique_id=597058274 instance=ExtResource("2_jfr24")]
+material = SubResource("ShaderMaterial_hou78")
+custom_minimum_size = Vector2(128, 0)
+anchors_preset = 2
+anchor_top = 1.0
+anchor_right = 0.0
+offset_left = 6.955
+offset_top = 606.875
+offset_right = 134.955
+offset_bottom = 656.87476
+grow_horizontal = 1
+grow_vertical = 0
+scale = Vector2(0.735, 0.735)
+button_type = 1
+sound_type = 1
+
+[node name="Label" type="Label" parent="BtnBack" unique_id=169365356]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_hw0qs")
+theme_override_font_sizes/font_size = 25
+text = "↩ Back"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=739287019]
+autoplay = true
+
+[node name="Hover" type="AudioStreamPlayer" parent="." unique_id=177913001]
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=646074754]
+offset_left = 28.25
+offset_top = 63.0
+offset_right = 1069.0
+offset_bottom = 526.0
+
+[node name="GridContainer" type="GridContainer" parent="ScrollContainer" unique_id=378297324]
+layout_mode = 2
+columns = 3
+metadata/_edit_lock_ = true
+
+[node name="BasePack" parent="ScrollContainer/GridContainer" unique_id=605270074 instance=ExtResource("2_jfr24")]
+visible = false
+material = SubResource("ShaderMaterial_1ande")
+custom_minimum_size = Vector2(335.895, 187.39)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+script = null
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ScrollContainer/GridContainer/BasePack" unique_id=365302515]
+layout_mode = 0
+offset_left = 13.75
+offset_top = 16.0
+offset_right = 317.75
+offset_bottom = 127.0
+mouse_filter = 2
+texture = SubResource("GradientTexture1D_hm7y2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Name" type="Label" parent="ScrollContainer/GridContainer/BasePack" unique_id=7791697]
+z_index = 1
+layout_mode = 0
+offset_left = 13.75
+offset_top = 98.0
+offset_right = 317.75
+offset_bottom = 160.0
+text = "PACK NAME"
+label_settings = SubResource("LabelSettings_aamej")
+horizontal_alignment = 1
+vertical_alignment = 2
+text_overrun_behavior = 3
+
+[node name="Size" type="Label" parent="ScrollContainer/GridContainer/BasePack" unique_id=1216835945]
+z_index = 1
+layout_mode = 0
+offset_left = 13.75
+offset_top = 124.075
+offset_right = 317.75
+offset_bottom = 178.0
+text = "FETCHING..."
+label_settings = SubResource("LabelSettings_47gww")
+vertical_alignment = 2
+text_overrun_behavior = 3
+
+[node name="Creator" type="Label" parent="ScrollContainer/GridContainer/BasePack" unique_id=401146083]
+z_index = 1
+layout_mode = 0
+offset_top = 156.0
+offset_right = 332.75
+offset_bottom = 183.0
+text = "PACK CREATOR"
+label_settings = SubResource("LabelSettings_yh4f8")
+horizontal_alignment = 1
+text_overrun_behavior = 1
+
+[node name="Button" type="Button" parent="ScrollContainer/GridContainer/BasePack" unique_id=985458527]
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+layout_mode = 0
+offset_left = 1.75
+offset_top = 3.0
+offset_right = 332.75
+offset_bottom = 184.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_hou78")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_23aoy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_23aoy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_23aoy")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_23aoy")
+theme_override_styles/focus = SubResource("StyleBoxFlat_23aoy")
+
+[node name="Plus" type="TextureRect" parent="ScrollContainer/GridContainer/BasePack/Button" unique_id=407556379]
+layout_mode = 0
+offset_left = 124.82
+offset_top = 26.71
+offset_right = 202.82022
+offset_bottom = 104.71
+texture = ExtResource("8_47gww")
+
+[node name="Remove" type="TextureRect" parent="ScrollContainer/GridContainer/BasePack/Button" unique_id=362384838]
+visible = false
+layout_mode = 0
+offset_left = 124.82
+offset_top = 26.71
+offset_right = 202.82022
+offset_bottom = 104.71
+texture = ExtResource("8_47gww")
+
+[node name="PageRequest" type="HTTPRequest" parent="." unique_id=1776074535]
+
+[node name="DownloadStream" type="HTTPRequest" parent="." unique_id=1159394097]
+
+[node name="Container" type="Node2D" parent="." unique_id=1030668993]
+position = Vector2(0, 25.49)
+
+[node name="ProgressBar" type="ProgressBar" parent="Container" unique_id=1458279126]
+offset_left = 174.0
+offset_top = 612.0
+offset_right = 1026.0
+offset_bottom = 616.78
+theme_override_styles/background = SubResource("StyleBoxFlat_47gww")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8k8tp")
+value = 100.0
+show_percentage = false
+
+[node name="Title" type="Label" parent="Container" unique_id=1689197784]
+visible = false
+offset_left = 246.0
+offset_top = 579.0
+offset_right = 939.0
+offset_bottom = 611.0
+text = "Nothing Downloading"
+label_settings = SubResource("LabelSettings_hw0qs")
+vertical_alignment = 2
+
+[node name="Percentage" type="Label" parent="Container" unique_id=1033044076]
+offset_left = 803.0
+offset_top = 579.0
+offset_right = 1026.0
+offset_bottom = 611.0
+text = "0%"
+label_settings = SubResource("LabelSettings_8k8tp")
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Pages" type="Label" parent="Container" unique_id=1709803952]
+offset_left = 926.0
+offset_top = 587.51
+offset_right = 1149.0
+offset_bottom = 619.51
+text = "1000 Results (5 Pages)"
+label_settings = SubResource("LabelSettings_kaxo3")
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Queue" type="Label" parent="Container" unique_id=309018221]
+offset_left = 160.0
+offset_top = 578.0
+offset_right = 208.0
+offset_bottom = 610.0
+text = "0/0"
+label_settings = SubResource("LabelSettings_521rp")
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="ModImage" type="TextureRect" parent="Container" unique_id=180874389]
+visible = false
+offset_left = 213.0
+offset_top = 581.78
+offset_right = 241.6785
+offset_bottom = 609.0
+texture = SubResource("GradientTexture1D_n6x3s")
+expand_mode = 1
+
+[node name="PageControls" type="HBoxContainer" parent="." unique_id=1518280861]
+z_index = 6
+offset_left = 28.25
+offset_top = 542.0
+offset_right = 1069.0
+offset_bottom = 590.0
+alignment = 1
+
+[node name="ArrowLeft" type="TextureButton" parent="PageControls" unique_id=1358738545]
+custom_minimum_size = Vector2(29.2, 0)
+layout_mode = 2
+texture_normal = ExtResource("8_8k8tp")
+texture_disabled = SubResource("GradientTexture1D_47gww")
+flip_h = true
+
+[node name="Number" type="Panel" parent="PageControls" unique_id=1110160622]
+custom_minimum_size = Vector2(73.84, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_hou78")
+
+[node name="TextureRect" type="TextureRect" parent="PageControls/Number" unique_id=1396459102]
+layout_mode = 0
+offset_left = -3.66
+offset_top = -13.905
+offset_right = 72.34
+offset_bottom = 62.095
+texture = ExtResource("9_47gww")
+
+[node name="Label" type="Label" parent="PageControls/Number" unique_id=1401931379]
+layout_mode = 0
+offset_left = -4.25
+offset_top = -8.0
+offset_right = 73.75
+offset_bottom = 61.0
+text = "1"
+label_settings = SubResource("LabelSettings_1ande")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ArrowRight" type="TextureButton" parent="PageControls" unique_id=971841829]
+custom_minimum_size = Vector2(29.2, 0)
+layout_mode = 2
+texture_normal = ExtResource("8_8k8tp")
+texture_disabled = SubResource("GradientTexture1D_47gww")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1574217331]
+size = Vector2i(1152, 648)
+
+[node name="ModularBackground" parent="SubViewport" unique_id=396664452 instance=ExtResource("8_hou78")]
+z_index = -3
+custom_minimum_size = Vector2(1152, 648)
+clip_contents = true
+anchors_preset = 10
+anchor_bottom = 0.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_vertical = 1
+mouse_force_pass_scroll_events = false
+
+[node name="Letterboxing" type="VBoxContainer" parent="SubViewport" unique_id=1109877704]
+z_index = -2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 0.5)
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
+theme_override_constants/separation = 0
+
+[node name="Letterbox" type="TextureRect" parent="SubViewport/Letterboxing" unique_id=1137849391]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.1
+texture = SubResource("GradientTexture2D_n6x3s")
+
+[node name="Control" type="Control" parent="SubViewport/Letterboxing" unique_id=588200021]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_behavior_recursive = 2
+mouse_force_pass_scroll_events = false
+
+[node name="Letterbox2" type="TextureRect" parent="SubViewport/Letterboxing" unique_id=1915792700]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.1
+texture = SubResource("GradientTexture2D_bbuhu")
+flip_v = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=343919708]
+z_index = -5
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = SubResource("ViewportTexture_hou78")
+
+[node name="Container2" type="HBoxContainer" parent="." unique_id=317703371]
+offset_top = 5.81
+offset_right = 1146.0
+offset_bottom = 39.81
+alignment = 2
+
+[node name="Search" parent="Container2" unique_id=24669189 instance=ExtResource("2_jfr24")]
+material = SubResource("ShaderMaterial_hou78")
+custom_minimum_size = Vector2(101.05, 0)
+layout_mode = 2
+button_type = 1
+sound_type = 1
+
+[node name="Label" type="Label" parent="Container2/Search" unique_id=1709423372]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 5.445
+offset_bottom = -4.5550003
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_hw0qs")
+theme_override_font_sizes/font_size = 20
+text = "Search"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Installed" parent="Container2" unique_id=2111581012 instance=ExtResource("2_jfr24")]
+material = SubResource("ShaderMaterial_47gww")
+custom_minimum_size = Vector2(101.05, 0)
+layout_mode = 2
+button_type = 1
+sound_type = 1
+
+[node name="Label" type="Label" parent="Container2/Installed" unique_id=1072126770]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 5.445
+offset_bottom = -4.5550003
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_hw0qs")
+theme_override_font_sizes/font_size = 20
+text = "Installed"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Recent" parent="Container2" unique_id=549152107 instance=ExtResource("2_jfr24")]
+material = SubResource("ShaderMaterial_kaxo3")
+custom_minimum_size = Vector2(101.05, 0)
+layout_mode = 2
+button_type = 1
+sound_type = 1
+
+[node name="Label" type="Label" parent="Container2/Recent" unique_id=308437494]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 5.445
+offset_bottom = -4.5550003
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_hw0qs")
+theme_override_font_sizes/font_size = 20
+text = "Recent"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Search" type="Panel" parent="." unique_id=1629361197]
+visible = false
+z_index = 10
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="Holder" type="Panel" parent="Search" unique_id=1417506516]
+layout_mode = 0
+offset_left = 259.0
+offset_top = 295.0
+offset_right = 834.0
+offset_bottom = 335.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kaxo3")
+
+[node name="LineEdit" type="LineEdit" parent="Search/Holder" unique_id=1218769984]
+layout_mode = 0
+offset_left = 9.0
+offset_right = 575.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_uneditable_color = Color(0, 0, 0, 0.5019608)
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0, 0.19804782, 0.17039949, 0.6)
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_colors/selection_color = Color(0, 0, 0, 1)
+theme_override_colors/clear_button_color = Color(0, 0, 0, 1)
+theme_override_colors/clear_button_color_pressed = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_1r2v5")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxEmpty_uodie")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_dv5m5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cpwhc")
+placeholder_text = "Enter Search"
