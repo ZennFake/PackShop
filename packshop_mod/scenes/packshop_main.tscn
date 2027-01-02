@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://cic6ed8iqrocv" path="res://packshop_mod/assets/download.png" id="8_47gww"]
 [ext_resource type="PackedScene" uid="uid://cwqewoy3nka8a" path="res://scene/background/modular_background.tscn" id="8_hou78"]
 [ext_resource type="Texture2D" uid="uid://bb5j2gc2j6o4w" path="res://packshop_mod/assets/ball.png" id="9_47gww"]
+[ext_resource type="Texture2D" uid="uid://brshc1xninagf" path="res://graphic/gradient/black_double_border.tres" id="12_kaxo3"]
+[ext_resource type="Texture2D" uid="uid://cvcd3qwp2ycrq" path="res://packshop_mod/assets/drag_files.png" id="13_uodie"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1r2v5"]
 font = ExtResource("1_2mobo")
@@ -195,6 +197,42 @@ fill_to = Vector2(0, 1)
 [sub_resource type="ViewportTexture" id="ViewportTexture_hou78"]
 viewport_path = NodePath("SubViewport")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ocj36"]
+shader = ExtResource("3_521rp")
+shader_parameter/palette = SubResource("GradientTexture1D_2syfd")
+shader_parameter/node_size = Vector2(128, 44)
+shader_parameter/x_corner_margin = 0.5
+shader_parameter/x_shift = 0.0
+shader_parameter/x_scale = 1.0
+shader_parameter/y_corner_margin = 0.5
+shader_parameter/y_shift = 0.0
+shader_parameter/y_scale = 1.0
+shader_parameter/dont_merge_black = true
+shader_parameter/alpha_value = 1.0
+shader_parameter/use_center_detail = true
+shader_parameter/center_color = Color(1, 1, 1, 0.454902)
+shader_parameter/center_falloff = 0.4
+shader_parameter/center_x_corner_margin = 0.5
+shader_parameter/center_x_shift = 0.0
+shader_parameter/center_x_scale = 1.11
+shader_parameter/center_y_corner_margin = 0.5
+shader_parameter/center_y_shift = 0.52
+shader_parameter/center_y_scale = 0.705
+shader_parameter/use_reflection = true
+shader_parameter/reflection_color = Color(1, 1, 1, 0.568627)
+shader_parameter/reflection_falloff = 0.506
+shader_parameter/reflection_x_corner_margin = 0.5
+shader_parameter/reflection_x_shift = 0.19
+shader_parameter/reflection_x_scale = 1.211
+shader_parameter/reflection_y_corner_margin = 0.5
+shader_parameter/reflection_y_shift = -0.295
+shader_parameter/reflection_y_scale = 0.281
+
+[sub_resource type="LabelSettings" id="LabelSettings_uodie"]
+font = ExtResource("1_2mobo")
+font_size = 14
+font_color = Color(0, 0, 0, 0.36078432)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_47gww"]
 shader = ExtResource("3_521rp")
 shader_parameter/palette = SubResource("GradientTexture1D_2syfd")
@@ -257,6 +295,13 @@ shader_parameter/reflection_y_corner_margin = 0.5
 shader_parameter/reflection_y_shift = -0.295
 shader_parameter/reflection_y_scale = 0.281
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dv5m5"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kaxo3"]
 bg_color = Color(0.6784314, 0.9490196, 1, 1)
 corner_radius_top_left = 10
@@ -270,7 +315,178 @@ corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cpwhc"]
 
-[node name="PackshopMain" type="Node2D" unique_id=1476889341]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uodie"]
+shader = ExtResource("3_521rp")
+shader_parameter/palette = ExtResource("12_kaxo3")
+shader_parameter/node_size = Vector2(896, 456)
+shader_parameter/x_corner_margin = 0.025
+shader_parameter/x_shift = 0.0
+shader_parameter/x_scale = 1.0
+shader_parameter/y_corner_margin = 0.025
+shader_parameter/y_shift = 0.0
+shader_parameter/y_scale = 1.0
+shader_parameter/dont_merge_black = true
+shader_parameter/alpha_value = 1.0
+shader_parameter/use_center_detail = false
+shader_parameter/center_color = Color(1, 1, 1, 1)
+shader_parameter/center_falloff = 1.0
+shader_parameter/center_x_corner_margin = 0.25
+shader_parameter/center_x_shift = 0.0
+shader_parameter/center_x_scale = 1.0
+shader_parameter/center_y_corner_margin = 0.25
+shader_parameter/center_y_shift = 0.0
+shader_parameter/center_y_scale = 1.0
+shader_parameter/use_reflection = false
+shader_parameter/reflection_color = Color(1, 1, 1, 1)
+shader_parameter/reflection_falloff = 1.0
+shader_parameter/reflection_x_corner_margin = 0.25
+shader_parameter/reflection_x_shift = 0.0
+shader_parameter/reflection_x_scale = 1.0
+shader_parameter/reflection_y_corner_margin = 0.25
+shader_parameter/reflection_y_shift = 0.0
+shader_parameter/reflection_y_scale = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cpwhc"]
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="Gradient" id="Gradient_3iw5l"]
+offsets = PackedFloat32Array(0, 0.0747423, 0.128866, 0.155298, 0.238026, 0.355588)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1, 0.0283505, 0.0283505, 0.0283505, 1, 0.6636, 0.8106, 0.84, 1, 0.662745, 0.8, 0.839216, 1, 0.690196, 0.815686, 0.839216, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_krikr"]
+gradient = SubResource("Gradient_3iw5l")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4cxms"]
+resource_local_to_scene = true
+shader = ExtResource("3_521rp")
+shader_parameter/palette = SubResource("GradientTexture1D_krikr")
+shader_parameter/node_size = Vector2(400, 200)
+shader_parameter/x_corner_margin = 0.15
+shader_parameter/x_shift = 0.0
+shader_parameter/x_scale = 1.0
+shader_parameter/y_corner_margin = 0.15
+shader_parameter/y_shift = 0.0
+shader_parameter/y_scale = 1.0
+shader_parameter/dont_merge_black = true
+shader_parameter/alpha_value = 1.0
+shader_parameter/use_center_detail = true
+shader_parameter/center_color = Color(0.843137, 0.968627, 0.968627, 0.580392)
+shader_parameter/center_falloff = 0.415
+shader_parameter/center_x_corner_margin = 0.5
+shader_parameter/center_x_shift = 0.0
+shader_parameter/center_x_scale = 0.97
+shader_parameter/center_y_corner_margin = 0.224
+shader_parameter/center_y_shift = -0.01
+shader_parameter/center_y_scale = 0.86
+shader_parameter/use_reflection = true
+shader_parameter/reflection_color = Color(0.909804, 0.992157, 1, 0.839216)
+shader_parameter/reflection_falloff = 0.506
+shader_parameter/reflection_x_corner_margin = 0.055
+shader_parameter/reflection_x_shift = 0.0
+shader_parameter/reflection_x_scale = 0.926
+shader_parameter/reflection_y_corner_margin = 0.5
+shader_parameter/reflection_y_shift = -0.425
+shader_parameter/reflection_y_scale = 0.076
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_badv6"]
+resource_local_to_scene = true
+shader = ExtResource("3_521rp")
+shader_parameter/palette = SubResource("GradientTexture1D_krikr")
+shader_parameter/node_size = Vector2(400, 200)
+shader_parameter/x_corner_margin = 0.15
+shader_parameter/x_shift = 0.0
+shader_parameter/x_scale = 1.0
+shader_parameter/y_corner_margin = 0.15
+shader_parameter/y_shift = 0.0
+shader_parameter/y_scale = 1.0
+shader_parameter/dont_merge_black = true
+shader_parameter/alpha_value = 1.0
+shader_parameter/use_center_detail = true
+shader_parameter/center_color = Color(0.843137, 0.968627, 0.968627, 0.580392)
+shader_parameter/center_falloff = 0.415
+shader_parameter/center_x_corner_margin = 0.5
+shader_parameter/center_x_shift = 0.0
+shader_parameter/center_x_scale = 0.97
+shader_parameter/center_y_corner_margin = 0.224
+shader_parameter/center_y_shift = -0.01
+shader_parameter/center_y_scale = 0.86
+shader_parameter/use_reflection = true
+shader_parameter/reflection_color = Color(0.909804, 0.992157, 1, 0.839216)
+shader_parameter/reflection_falloff = 0.506
+shader_parameter/reflection_x_corner_margin = 0.055
+shader_parameter/reflection_x_shift = 0.0
+shader_parameter/reflection_x_scale = 0.926
+shader_parameter/reflection_y_corner_margin = 0.5
+shader_parameter/reflection_y_shift = -0.425
+shader_parameter/reflection_y_scale = 0.076
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dv5m5"]
+resource_local_to_scene = true
+shader = ExtResource("3_521rp")
+shader_parameter/palette = SubResource("GradientTexture1D_krikr")
+shader_parameter/node_size = Vector2(400, 200)
+shader_parameter/x_corner_margin = 0.15
+shader_parameter/x_shift = 0.0
+shader_parameter/x_scale = 1.0
+shader_parameter/y_corner_margin = 0.15
+shader_parameter/y_shift = 0.0
+shader_parameter/y_scale = 1.0
+shader_parameter/dont_merge_black = true
+shader_parameter/alpha_value = 1.0
+shader_parameter/use_center_detail = true
+shader_parameter/center_color = Color(0.843137, 0.968627, 0.968627, 0.580392)
+shader_parameter/center_falloff = 0.415
+shader_parameter/center_x_corner_margin = 0.5
+shader_parameter/center_x_shift = 0.0
+shader_parameter/center_x_scale = 0.97
+shader_parameter/center_y_corner_margin = 0.224
+shader_parameter/center_y_shift = -0.01
+shader_parameter/center_y_scale = 0.86
+shader_parameter/use_reflection = true
+shader_parameter/reflection_color = Color(0.909804, 0.992157, 1, 0.839216)
+shader_parameter/reflection_falloff = 0.506
+shader_parameter/reflection_x_corner_margin = 0.055
+shader_parameter/reflection_x_shift = 0.0
+shader_parameter/reflection_x_scale = 0.926
+shader_parameter/reflection_y_corner_margin = 0.5
+shader_parameter/reflection_y_shift = -0.425
+shader_parameter/reflection_y_scale = 0.076
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cpwhc"]
+resource_local_to_scene = true
+shader = ExtResource("3_521rp")
+shader_parameter/palette = SubResource("GradientTexture1D_krikr")
+shader_parameter/node_size = Vector2(400, 200)
+shader_parameter/x_corner_margin = 0.15
+shader_parameter/x_shift = 0.0
+shader_parameter/x_scale = 1.0
+shader_parameter/y_corner_margin = 0.15
+shader_parameter/y_shift = 0.0
+shader_parameter/y_scale = 1.0
+shader_parameter/dont_merge_black = true
+shader_parameter/alpha_value = 1.0
+shader_parameter/use_center_detail = true
+shader_parameter/center_color = Color(0.843137, 0.968627, 0.968627, 0.580392)
+shader_parameter/center_falloff = 0.415
+shader_parameter/center_x_corner_margin = 0.5
+shader_parameter/center_x_shift = 0.0
+shader_parameter/center_x_scale = 0.97
+shader_parameter/center_y_corner_margin = 0.224
+shader_parameter/center_y_shift = -0.01
+shader_parameter/center_y_scale = 0.86
+shader_parameter/use_reflection = true
+shader_parameter/reflection_color = Color(0.909804, 0.992157, 1, 0.839216)
+shader_parameter/reflection_falloff = 0.506
+shader_parameter/reflection_x_corner_margin = 0.055
+shader_parameter/reflection_x_shift = 0.0
+shader_parameter/reflection_x_scale = 0.926
+shader_parameter/reflection_y_corner_margin = 0.5
+shader_parameter/reflection_y_shift = -0.425
+shader_parameter/reflection_y_scale = 0.076
+
+[node name="PackshopMain" type="CanvasLayer" unique_id=940097987]
+layer = 91
 script = ExtResource("1_521rp")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1154106878]
@@ -294,9 +510,9 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_right = 0.0
 offset_left = 6.955
-offset_top = 606.875
+offset_top = -41.125
 offset_right = 134.955
-offset_bottom = 656.87476
+offset_bottom = 8.874756
 grow_horizontal = 1
 grow_vertical = 0
 scale = Vector2(0.735, 0.735)
@@ -503,6 +719,7 @@ alignment = 1
 [node name="ArrowLeft" type="TextureButton" parent="PageControls" unique_id=1358738545]
 custom_minimum_size = Vector2(29.2, 0)
 layout_mode = 2
+theme_override_constants/click_margin = 10
 texture_normal = ExtResource("8_8k8tp")
 texture_disabled = SubResource("GradientTexture1D_47gww")
 flip_h = true
@@ -534,6 +751,7 @@ vertical_alignment = 1
 [node name="ArrowRight" type="TextureButton" parent="PageControls" unique_id=971841829]
 custom_minimum_size = Vector2(29.2, 0)
 layout_mode = 2
+theme_override_constants/click_margin = 10
 texture_normal = ExtResource("8_8k8tp")
 texture_disabled = SubResource("GradientTexture1D_47gww")
 
@@ -597,6 +815,36 @@ offset_top = 5.81
 offset_right = 1146.0
 offset_bottom = 39.81
 alignment = 2
+
+[node name="Update" parent="Container2" unique_id=634575092 instance=ExtResource("2_jfr24")]
+visible = false
+material = SubResource("ShaderMaterial_ocj36")
+custom_minimum_size = Vector2(101.05, 0)
+layout_mode = 2
+button_type = 1
+sound_type = 1
+
+[node name="Label" type="Label" parent="Container2/Update" unique_id=2002422123]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 5.445
+offset_bottom = -4.5550003
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_hw0qs")
+theme_override_font_sizes/font_size = 20
+text = "Update"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Version" type="Label" parent="Container2" unique_id=448480728]
+layout_mode = 2
+text = "0.0.0"
+label_settings = SubResource("LabelSettings_uodie")
+horizontal_alignment = 2
+vertical_alignment = 2
 
 [node name="Search" parent="Container2" unique_id=24669189 instance=ExtResource("2_jfr24")]
 material = SubResource("ShaderMaterial_hou78")
@@ -664,11 +912,16 @@ text = "Recent"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Search" type="Panel" parent="." unique_id=1629361197]
+[node name="Search" type="Button" parent="." unique_id=1666804215]
 visible = false
 z_index = 10
 offset_right = 1152.0
 offset_bottom = 648.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dv5m5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dv5m5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dv5m5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dv5m5")
+theme_override_styles/focus = SubResource("StyleBoxFlat_dv5m5")
 
 [node name="Holder" type="Panel" parent="Search" unique_id=1417506516]
 layout_mode = 0
@@ -697,3 +950,235 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_uodie")
 theme_override_styles/read_only = SubResource("StyleBoxEmpty_dv5m5")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_cpwhc")
 placeholder_text = "Enter Search"
+
+[node name="VersionUpdateInfo" type="ColorRect" parent="." unique_id=1383554718]
+visible = false
+z_index = 6
+custom_minimum_size = Vector2(1152, 648)
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 0.819608)
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="VersionUpdateInfo" unique_id=1315864264]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 128
+theme_override_constants/margin_top = 96
+theme_override_constants/margin_right = 128
+theme_override_constants/margin_bottom = 96
+metadata/_edit_lock_ = true
+
+[node name="VersionInfo" type="ColorRect" parent="VersionUpdateInfo/MarginContainer" unique_id=1691129876]
+material = SubResource("ShaderMaterial_uodie")
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="VersionUpdateInfo/MarginContainer/VersionInfo" unique_id=1168722383]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VersionUpdateInfo/MarginContainer/VersionInfo/MarginContainer" unique_id=1803609693]
+layout_mode = 2
+
+[node name="VersionLabel" type="Label" parent="VersionUpdateInfo/MarginContainer/VersionInfo/MarginContainer/VBoxContainer" unique_id=482429064]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_1r2v5")
+theme_override_font_sizes/font_size = 24
+text = "Version ___ is available. This is version ___"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VersionUpdateInfo/MarginContainer/VersionInfo/MarginContainer/VBoxContainer" unique_id=1762045537]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxFlat_cpwhc")
+
+[node name="LblRef" type="Label" parent="VersionUpdateInfo/MarginContainer/VersionInfo/MarginContainer/VBoxContainer" unique_id=194082481]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(864, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_1r2v5")
+theme_override_font_sizes/font_size = 18
+text = "What you're missing:"
+autowrap_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VersionUpdateInfo/MarginContainer/VersionInfo/MarginContainer/VBoxContainer" unique_id=12668678]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VersionUpdateList" type="VBoxContainer" parent="VersionUpdateInfo/MarginContainer/VersionInfo/MarginContainer/VBoxContainer/ScrollContainer" unique_id=184852170]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 1
+alignment = 2
+
+[node name="BtnUpdate" parent="VersionUpdateInfo/MarginContainer/VersionInfo/MarginContainer/VBoxContainer" unique_id=1199456656 instance=ExtResource("2_jfr24")]
+material = SubResource("ShaderMaterial_4cxms")
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+sound_type = 1
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="VersionUpdateInfo/MarginContainer/VersionInfo/MarginContainer/VBoxContainer/BtnUpdate" unique_id=1731150397]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_hw0qs")
+theme_override_font_sizes/font_size = 24
+text = "Update"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnCancel" parent="VersionUpdateInfo/MarginContainer/VersionInfo/MarginContainer/VBoxContainer" unique_id=174341908 instance=ExtResource("2_jfr24")]
+material = SubResource("ShaderMaterial_badv6")
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+sound_type = 1
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="VersionUpdateInfo/MarginContainer/VersionInfo/MarginContainer/VBoxContainer/BtnCancel" unique_id=1509948917]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_hw0qs")
+theme_override_font_sizes/font_size = 24
+text = "Close"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InstallInstructions" type="ColorRect" parent="VersionUpdateInfo/MarginContainer" unique_id=44113771]
+visible = false
+material = SubResource("ShaderMaterial_uodie")
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="VersionUpdateInfo/MarginContainer/InstallInstructions" unique_id=1153720835]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VersionUpdateInfo/MarginContainer/InstallInstructions/MarginContainer" unique_id=398283029]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VersionUpdateInfo/MarginContainer/InstallInstructions/MarginContainer/VBoxContainer" unique_id=2030167920]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_1r2v5")
+theme_override_font_sizes/font_size = 24
+text = "Install Instructions"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VersionUpdateInfo/MarginContainer/InstallInstructions/MarginContainer/VBoxContainer" unique_id=257472774]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxFlat_cpwhc")
+
+[node name="LblRef" type="Label" parent="VersionUpdateInfo/MarginContainer/InstallInstructions/MarginContainer/VBoxContainer" unique_id=568018009]
+custom_minimum_size = Vector2(864, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_1r2v5")
+theme_override_font_sizes/font_size = 18
+text = "Open the GitHub releases page and download the newest \"packshop_mod.zip\""
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BtnReleasePage" parent="VersionUpdateInfo/MarginContainer/InstallInstructions/MarginContainer/VBoxContainer" unique_id=907092294 instance=ExtResource("2_jfr24")]
+material = SubResource("ShaderMaterial_dv5m5")
+custom_minimum_size = Vector2(260, 34.505)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+sound_type = 1
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="VersionUpdateInfo/MarginContainer/InstallInstructions/MarginContainer/VBoxContainer/BtnReleasePage" unique_id=702733716]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_hw0qs")
+theme_override_font_sizes/font_size = 24
+text = "Open Releases Page"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LblRef2" type="Label" parent="VersionUpdateInfo/MarginContainer/InstallInstructions/MarginContainer/VBoxContainer" unique_id=1005999313]
+custom_minimum_size = Vector2(864, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_1r2v5")
+theme_override_font_sizes/font_size = 18
+text = "Drag the zip file onto the Godot game file here"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VersionUpdateInfo/MarginContainer/InstallInstructions/MarginContainer/VBoxContainer" unique_id=315980038]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VersionUpdateList" type="VBoxContainer" parent="VersionUpdateInfo/MarginContainer/InstallInstructions/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1657474193]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 1
+alignment = 2
+
+[node name="BtnCancel" parent="VersionUpdateInfo/MarginContainer/InstallInstructions/MarginContainer/VBoxContainer" unique_id=768943090 instance=ExtResource("2_jfr24")]
+material = SubResource("ShaderMaterial_cpwhc")
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+sound_type = 1
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="VersionUpdateInfo/MarginContainer/InstallInstructions/MarginContainer/VBoxContainer/BtnCancel" unique_id=103828934]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_hw0qs")
+theme_override_font_sizes/font_size = 24
+text = "Cancel"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DragFiles" type="Sprite2D" parent="VersionUpdateInfo/MarginContainer/InstallInstructions/MarginContainer/VBoxContainer" unique_id=1636335436]
+position = Vector2(428.418, 253.498)
+scale = Vector2(0.6615466, 0.6615465)
+texture = ExtResource("13_uodie")

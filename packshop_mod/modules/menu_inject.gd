@@ -39,14 +39,16 @@ func open_packshop():
 		packshop.set_script(load(path + "scene_scripts/packshop_scene.gd"))
 		packshop._ready()
 		packshop.set_process(true)
-		packshop.z_index = 100
 		packshop.name = "Packshop_Runtime"
 		# KILL MENU
 	else:
 		print("already exists")
 		get_tree().root.get_node("Packshop_Runtime").visible = true
-		
-	get_tree().root.get_node("World").queue_free()
+	print("PAUSING")
+	get_tree().root.get_node("World").process_mode = Node.PROCESS_MODE_DISABLED
+	var current_child = get_tree().root.get_node("World").get_node("PrimaryCapsule").get_child(0)
+	if current_child:
+		current_child.visible = false
 	
 func inject_menu(home_node : MenuBase):
 	

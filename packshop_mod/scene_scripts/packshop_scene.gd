@@ -1,5 +1,5 @@
 ## // SPRITE // ##
-extends Node2D
+extends CanvasLayer
 
 ## // VARIABLES // ## 
 
@@ -28,13 +28,93 @@ var active_section = ""
 
 var current_file
 
+var setup = false
+
+var version = "1.1.0"
+
 ## // CONNECTIONS // ##
 
 func _return_to_menu():
 	visible = false
-	get_tree().root.add_child(load("res://scene/singleton/world.tscn").instantiate())
+	
+	var current_child = get_tree().root.get_node("World").get_node("PrimaryCapsule").get_child(0)
+	if current_child:
+		current_child.visible = true
+	get_tree().root.get_node("World").process_mode = Node.PROCESS_MODE_INHERIT
 
 ## // FUNCTIONS // ##
+
+## -- UPDATE ROUTINE ## 
+
+func check_update():
+	
+	var request = HTTPRequest.new()
+	add_child(request)
+	request.request("https://raw.githubusercontent.com/ZennFake/PackShop/refs/heads/main/version_info%2Cjson")
+	
+	var response = await request.request_completed
+	var result = response[0]
+	var body = response[3]
+	if result != HTTPRequest.RESULT_SUCCESS:
+		print("COULDNT GET UPDATE INFO")
+		return
+	var info : Dictionary = JSON.parse_string(body.get_string_from_utf8())
+	
+	print(info)
+	
+	if info.has("Version"):
+		if info["Version"] != version:
+			print("UPDATE NOWWWW")
+			$"Container2/Update".visible = true
+			$"VersionUpdateInfo".visible = true
+			$"VersionUpdateInfo/MarginContainer/VersionInfo/MarginContainer/VBoxContainer/VersionLabel".text = "Version " + info["Version"] + " is available. This is version " + version
+			$"VersionUpdateInfo/MarginContainer/VersionInfo/MarginContainer/VBoxContainer/LblRef".text = info["Changelog"]
+	
+			# setup menu (god i am so sorry)
+			
+			get_window().files_dropped.connect(func(files):
+				if not $"VersionUpdateInfo/MarginContainer/InstallInstructions".visible:
+					return
+				var file : String = files[0]
+				var dir = DirAccess.open("user://")
+				if not file.ends_with(".zip"):
+					OS.alert("Update files aren't zipped, make sure to drop the zip in!", "PackShop Update Manager")
+					return
+				var succ = _unzip_file(file, "user://packshop_mod_new")
+				if not succ:
+					OS.alert("Couldn't unzip file. You can replace update files manually in your user/appdata directory.", "PackShop Update Manager")
+					return
+				remove_recursive(OS.get_user_data_dir() + "/packshop_mod")
+				dir.rename("packshop_mod_new", "packshop_mod")
+				OS.alert("Updated! Restart your game.", "PackShop Update Manager")
+				get_tree().quit()
+				)
+			
+			var image = Image.new()
+			image.load(path + "assets/drag_files.png")
+			
+			$"Container2/Update".button_clicked.connect(func():
+				$"VersionUpdateInfo".visible = true
+				$"VersionUpdateInfo/MarginContainer/InstallInstructions".visible = false
+				$"VersionUpdateInfo/MarginContainer/VersionInfo".visible = true
+				)
+			
+			var drag = ImageTexture.create_from_image(image)
+			$"VersionUpdateInfo/MarginContainer/InstallInstructions/MarginContainer/VBoxContainer/DragFiles".texture = drag
+			$"VersionUpdateInfo/MarginContainer/InstallInstructions/MarginContainer/VBoxContainer/BtnCancel".button_clicked.connect(func():
+				$"VersionUpdateInfo".visible = false
+				)
+			$"VersionUpdateInfo/MarginContainer/InstallInstructions/MarginContainer/VBoxContainer/BtnReleasePage".button_clicked.connect(func():
+				OS.shell_open("https://github.com/ZennFake/PackShop/releases")
+				)
+			$"VersionUpdateInfo/MarginContainer/VersionInfo/MarginContainer/VBoxContainer/BtnCancel".button_clicked.connect(func():
+				$"VersionUpdateInfo".visible = false
+				)
+			$"VersionUpdateInfo/MarginContainer/VersionInfo/MarginContainer/VBoxContainer/BtnUpdate".button_clicked.connect(func():
+				$"VersionUpdateInfo/MarginContainer/InstallInstructions".visible = true
+				$"VersionUpdateInfo/MarginContainer/VersionInfo".visible = false
+				)
+	
 
 ## -- PAGE FUNCTIONS -- ##
 
@@ -96,10 +176,23 @@ func _show_notif(title, desc):
 	get_tree().root.add_child.call_deferred(notif)
 	
 	notif.tree_entered.connect(func():
-		notif.z_index = 105
-		notif.get_node("AnimationPlayer").play("Appear")
-		notif.get_node("ButtonCV").get_node("Title").text = title
-		notif.get_node("ButtonCV").get_node("Desc").text = desc
+		notif.layer = 92
+		var node : ColorRect = notif.get_node("ButtonCV")
+		node.get_node("Title").text = title
+		node.get_node("Desc").text = desc
+		if not visible:
+			node.get_node("Open").visible = true
+		var tween = get_tree().create_tween()
+		tween.set_ease(Tween.EASE_OUT)
+		tween.set_trans(Tween.TRANS_EXPO)
+		tween.tween_property(node, "position", Vector2(961, 12), .5)
+		await get_tree().create_timer(5).timeout
+		tween = get_tree().create_tween()
+		tween.set_ease(Tween.EASE_IN)
+		tween.set_trans(Tween.TRANS_CIRC)
+		tween.tween_property(node, "position", Vector2(961, -62), 1)
+		await tween.finished
+		notif.queue_free()
 		)
 
 func _mod_state(mod_id, mod_name):
@@ -113,7 +206,7 @@ func _mod_state(mod_id, mod_name):
 	
 	var dir = DirAccess.open("user://game/packs_voice/")
 	
-	if dir.dir_exists(mod_name + " (" + str(int(mod_id)) + "_PackShop)"):
+	if dir.dir_exists(mod_name.validate_filename() + " (" + str(int(mod_id)) + "_PackShop)"):
 		return 2
 	
 	return 0
@@ -125,7 +218,7 @@ func _unzip_file(unzipping, final_location):
 		_show_notif("Error", "Failed to open zip file")
 		$"Container/Title".text += " - Failed"
 		DirAccess.remove_absolute(unzipping)
-		return
+		return false
 	
 	var files = reader.get_files()
 	
@@ -147,6 +240,7 @@ func _unzip_file(unzipping, final_location):
 			file.close()
 	
 	reader.close()
+	return true
 
 func _get_download_info(mod_id):
 	var download_link = HTTPRequest.new()
@@ -165,6 +259,8 @@ func _get_download_info(mod_id):
 		return
 	body = JSON.parse_string(body.get_string_from_utf8())
 	download_link.queue_free()
+	if not body or not body.has("_aFiles") or not body["_aFiles"]:
+		return ["", 0]
 	#print(body)
 	# pick one with highest downloads
 	var index_with_most = 0
@@ -215,7 +311,7 @@ func _handle_mod(id, mod_name, creator_name, image, use_webp):
 	var cert := X509Certificate.new()
 	cert.load(path + "certs/cacert.crt")
 	image_request.set_tls_options(TLSOptions.client(cert))
-	print(image)
+	#print(image)
 	image_request.request(image)
 	
 	image_request.request_completed.connect(func(result, _response_code, _headers, body):
@@ -322,6 +418,8 @@ func _request_individual(mod_id):
 		return
 	var info = JSON.parse_string(body.get_string_from_utf8())
 	
+	_handle_mod(int(mod_id), info[0], info[1], info[2], true)
+	
 	return info
 
 
@@ -336,6 +434,7 @@ func _request_recent():
 	
 	loading_page = true
 	
+	$"PageRequest".cancel_request()
 	var request_link = API_LINK + "/Subfeed?_nPage=" + str(int(current_page)) + "&_sSort=default"
 	var errored = $"PageRequest".request(request_link)
 	
@@ -358,6 +457,11 @@ func _download_mod(image, mod_name, mod_id):
 	var download_info = await _get_download_info(mod_id)
 	var final_download_link : String = download_info[0]
 	var final_download_size : int = download_info[1]
+	
+	if final_download_link == "":
+		active_download = false
+		_show_notif("Error", "Couldn't get download link.")
+		return
 		
 	active_manager = download_manager
 	download_size = final_download_size
@@ -368,9 +472,9 @@ func _download_mod(image, mod_name, mod_id):
 	download_manager.set_tls_options(TLSOptions.client(cert))
 	
 	var location = "user://game/packs_voice/" + mod_name + " (" + str(int(mod_id)) + "_PackShop)"
-	current_file = mod_name + " (" + str(int(mod_id)) + "_PackShop)" + ".zip"
+	current_file = mod_name + " (" + str(int(mod_id)) + "_PackShop).part"
 	downloading_file = mod_id
-	download_manager.download_file = location + ".zip"
+	download_manager.download_file = location + ".part"
 	download_manager.use_threads = true
 	download_manager.keep_partial_download = false
 	download_manager.request(final_download_link)
@@ -380,8 +484,8 @@ func _download_mod(image, mod_name, mod_id):
 		_show_notif("Pack Installed", mod_name)
 		current_file = null
 		downloading_file = 0
-		_unzip_file(location + ".zip", location)
-		DirAccess.remove_absolute(location + ".zip")
+		_unzip_file(location + ".part", location)
+		DirAccess.remove_absolute(location + ".part")
 		active_download = false
 		download_manager.queue_free()
 		active_manager = null
@@ -405,7 +509,7 @@ func _on_page_load(_result, response_code, _headers, body):
 	update_page_vis()
 	
 	for mod in body["_aRecords"]:
-		if mod["_aRootCategory"]["_sName"] != 'Dub Mode': return
+		if mod["_aRootCategory"]["_sName"] != 'Dub Mode': continue
 		var info = _retrieve_info_from_data_table(mod)
 		_handle_mod(info[0], info[1], info[2], info[3], false)
 
@@ -431,8 +535,7 @@ func _request_installed():
 	loading_page = true
 	
 	for id in ids_to_load:
-		var info = await _request_individual(id)
-		_handle_mod(int(id), info[0], info[1], info[2], true)
+		_request_individual(id)
 		
 	update_page_vis()
 	loading_page = false
@@ -489,6 +592,9 @@ func _notification(what):
 
 func _ready() -> void:
 	
+	if setup: return
+	setup = true
+	
 	get_tree().set_auto_accept_quit(false)
 	
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -502,6 +608,8 @@ func _ready() -> void:
 	$"Music".stream = song
 	$"Music".bus = "Music"
 	$"Music".play()
+	
+	$"Container2/Version".text = version
 	
 	var hover = AudioStreamWAV.load_from_file(path + "assets/hover.wav")
 		
@@ -531,6 +639,11 @@ func _ready() -> void:
 	$"Container2/Search".button_clicked.connect(func():
 		_start_search()
 		)
+	$"Search".pressed.connect(func():
+		_stop_search(true)
+		)
+		
+	$"SubViewport/ModularBackground/SpinDisc".visible = false
 	
 	# ADD TEXTURES
 	var image = Image.new()
@@ -567,8 +680,11 @@ func _ready() -> void:
 	# Initial Load
 	switch_section("Recent")
 	load_section()
+	check_update()
+	_show_notif("Hi", "HIHUIIHIH")
 
 func _process(_dt):
+	
 	if $"Music".playing != visible:
 		$"Music".playing = visible
 	$"Container/Queue".text = str(int(downloaded_this_session)) + "/" + str(int(total_queue))
@@ -593,5 +709,14 @@ func _input(event: InputEvent) -> void:
 		_stop_search(true)
 	elif event.is_pressed() and event.keycode == KEY_ENTER and $"Search".visible:
 		_stop_search(false)
+	elif event.is_pressed() and event.keycode == KEY_F12:
+		if visible == false:
+			visible = true
+			get_tree().root.get_node("World").process_mode = Node.PROCESS_MODE_DISABLED
+			var current_child = get_tree().root.get_node("World").get_node("PrimaryCapsule").get_child(0)
+			if current_child:
+				current_child.visible = false
+		else:
+			_return_to_menu()
 	
 	
