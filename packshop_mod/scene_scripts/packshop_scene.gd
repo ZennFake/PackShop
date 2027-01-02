@@ -681,7 +681,6 @@ func _ready() -> void:
 	switch_section("Recent")
 	load_section()
 	check_update()
-	_show_notif("Hi", "HIHUIIHIH")
 
 func _process(_dt):
 	
